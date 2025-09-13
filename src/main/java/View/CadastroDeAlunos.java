@@ -19,16 +19,71 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.util.logging.Logger;
+
+
+
 
 public class CadastroDeAlunos extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroDeAlunos.class.getName());
+    
+      // ---------- Atributos da classe ----------
+    private ArrayList<Aluno> listaAlunos = new ArrayList<>();
+    private final String arquivoAlunos = "alunos.dat";
+// ---------- Métodos para persistência ----------
+    private void carregarAlunos() {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(arquivoAlunos))) {
+            listaAlunos = (ArrayList<Aluno>) ois.readObject();
+            atualizarTabela();
+        } catch (IOException e) {
+    // Se o arquivo não existir, apenas cria uma lista vazia
+    listaAlunos = new ArrayList<>();
+} catch (ClassNotFoundException e) {
+    JOptionPane.showMessageDialog(this, "Erro ao carregar alunos: " + e.getMessage());
+}
+    }
 
+    private void salvarAlunos() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(arquivoAlunos))) {
+            oos.writeObject(listaAlunos);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Erro ao salvar alunos: " + e.getMessage());
+        }
+    }
+
+    private void atualizarTabela() {
+        DefaultTableModel model = (DefaultTableModel) ListaDeAlunosTabela.getModel();
+        model.setRowCount(0); // limpa tabela
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        for (Aluno a : listaAlunos) {
+            model.addRow(new Object[]{
+                a.getNumeroMatricula(),
+                a.getAnoIngresso(),
+                a.getNome(),
+                a.getDataNascimento().format(fmt),
+                a.getCurso(),
+                a.getTipoAluno()
+            });
+        }
+    }
     /**
      * Creates new form CadastroDeAlunos
      */
     public CadastroDeAlunos() {
         initComponents();
+        carregarAlunos(); // carrega dados ao iniciar
     }
 
     /**
@@ -63,7 +118,10 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
         BotaoRemover = new javax.swing.JButton();
         Listaralunos = new javax.swing.JButton();
         jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
         NotaFinal = new javax.swing.JTextField();
+        btnVoltar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -145,10 +203,10 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(NMatricula)
                     .addComponent(CodigodoAluno, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(ingresso)
-                    .addComponent(AnoIngresso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(AnoIngresso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ingresso))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -182,21 +240,21 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
 
         ListaDeAlunosTabela.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Numero Da Matricula", "Nome", "Data De Nascimento", "Curso", "Tipo De Aluno", "Ano De Ingresso", "Nota Final", "Mensalidades"
+                "Numero Da Matricula", "Nome", "Data De Nascimento", "Curso", "Tipo De Aluno", "Ano De Ingresso", "Nota Final", "Mensalidades", "Turma"
             }
         ));
         jScrollPane1.setViewportView(ListaDeAlunosTabela);
@@ -205,6 +263,7 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
         jLabel1.setText("Cadastrar Alunos");
 
         BotaoSalvar.setBackground(new java.awt.Color(102, 255, 102));
+        BotaoSalvar.setForeground(new java.awt.Color(0, 0, 0));
         BotaoSalvar.setText("Salvar");
         BotaoSalvar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -213,15 +272,42 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
         });
 
         Botaoeditar.setBackground(new java.awt.Color(153, 255, 255));
+        Botaoeditar.setForeground(new java.awt.Color(0, 0, 0));
         Botaoeditar.setText("Editar");
 
         BotaoRemover.setBackground(new java.awt.Color(255, 0, 51));
+        BotaoRemover.setForeground(new java.awt.Color(0, 0, 0));
         BotaoRemover.setText("Remover");
 
         Listaralunos.setBackground(new java.awt.Color(255, 204, 51));
+        Listaralunos.setForeground(new java.awt.Color(0, 0, 0));
         Listaralunos.setText("Exibir Lista");
 
         jLabel7.setText("Nota Final");
+
+        jLabel8.setText("Turma");
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jComboBox1ActionPerformed(evt);
+            }
+        });
+
+        NotaFinal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NotaFinalActionPerformed(evt);
+            }
+        });
+
+        btnVoltar.setBackground(new java.awt.Color(0, 102, 102));
+        btnVoltar.setForeground(new java.awt.Color(0, 0, 0));
+        btnVoltar.setText("Voltar");
+        btnVoltar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVoltarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -232,44 +318,55 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addGap(221, 221, 221))
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addComponent(jScrollPane1)
             .addGroup(layout.createSequentialGroup()
                 .addGap(149, 149, 149)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel7)
-                        .addGap(126, 126, 126)
-                        .addComponent(NotaFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
                         .addComponent(BotaoSalvar)
-                        .addGap(71, 71, 71)
+                        .addGap(77, 77, 77)
                         .addComponent(Botaoeditar)
-                        .addGap(27, 27, 27)
+                        .addGap(18, 18, 18)
                         .addComponent(BotaoRemover)
                         .addGap(18, 18, 18)
-                        .addComponent(Listaralunos)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(Listaralunos)
+                        .addGap(56, 56, 56)
+                        .addComponent(btnVoltar))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel7)
+                            .addComponent(jLabel8))
+                        .addGap(127, 127, 127)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(NotaFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(116, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(23, 23, 23)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
                     .addComponent(NotaFinal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(31, 31, 31)
+                .addGap(14, 14, 14)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8)
+                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(BotaoSalvar)
                     .addComponent(Botaoeditar)
                     .addComponent(BotaoRemover)
-                    .addComponent(Listaralunos))
-                .addGap(26, 26, 26)
+                    .addComponent(Listaralunos)
+                    .addComponent(btnVoltar))
+                .addGap(107, 107, 107)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(1315, 1315, 1315))
+                .addGap(1215, 1215, 1215))
         );
 
         pack();
@@ -300,7 +397,7 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
         String curso = (String) CURso.getSelectedItem();
         String tipoAluno = (String) TipoDEAluno.getSelectedItem();
         String anoIngressoStr = AnoIngresso.getText().trim();
-        String notaStr = NotaFinal.getText().trim(); // campo já adicionado no teu form
+        String notaStr = NotaFinal.getText().trim();
 
         // 2️⃣ Validação dos campos
         if (numeroMatricula.isEmpty() || nome.isEmpty() || dataNascStr.isEmpty() ||
@@ -318,7 +415,7 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
             return;
         }
 
-        // 4️⃣ Conversão da data de nascimento para LocalDate
+        // 4️⃣ Conversão da data de nascimento
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate dataNascimento;
         try {
@@ -337,25 +434,19 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
             return;
         }
 
-        // 6️⃣ Cálculo da mensalidade (segundo enunciado)
-        double mensalidadeBase = 5000.0; // exemplo, podes mudar
+        // 6️⃣ Cálculo da mensalidade
+        double mensalidadeBase = 5000.0;
         double mensalidadePagar = 0.0;
-
         if (tipoAluno.equalsIgnoreCase("Bolseiro")) {
-            if (notaFinal >= 17) {
-                mensalidadePagar = 0.0; // isento
-            } else {
-                mensalidadePagar = mensalidadeBase * 0.3; // paga 30%
-            }
-        } else { // Não-Bolseiro
-            mensalidadePagar = mensalidadeBase; // sempre paga 100%
+            mensalidadePagar = (notaFinal >= 17) ? 0.0 : mensalidadeBase * 0.3;
+        } else {
+            mensalidadePagar = mensalidadeBase;
         }
 
         // 7️⃣ Cria o objeto Aluno
-        int algumCampo = 0; // Ajuste se precisar de outro valor
         Aluno aluno = new Aluno(
             numeroMatricula,
-            algumCampo,
+            0, // idade fictícia
             dataNascimento,
             nome,
             anoIngresso,
@@ -363,21 +454,10 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
             tipoAluno
         );
 
-        // 8️⃣ Adiciona o aluno à tabela
-        DefaultTableModel model = (DefaultTableModel) ListaDeAlunosTabela.getModel();
-        model.setColumnIdentifiers(new String[] {
-            "Matrícula", "Ano Ingresso", "Nome", "Data de Nascimento", "Curso", "Tipo de Aluno", "Nota Final", "Mensalidade (MT)"
-        });
-        model.addRow(new Object[] {
-            numeroMatricula,
-            anoIngresso,
-            nome,
-            dataNascimento.format(fmt),
-            curso,
-            tipoAluno,
-            notaFinal,
-            mensalidadePagar
-        });
+        // 8️⃣ Adiciona o aluno à lista, salva no arquivo e atualiza a tabela
+        listaAlunos.add(aluno);
+        salvarAlunos();
+        atualizarTabela();
 
         // 9️⃣ Limpa os campos
         CodigodoAluno.setText("");
@@ -388,6 +468,7 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
         TipoDEAluno.setSelectedIndex(0);
         NotaFinal.setText("");
 
+        // 1️⃣0️⃣ Mensagem de sucesso
         JOptionPane.showMessageDialog(this, 
             "Aluno cadastrado com sucesso!\nMensalidade a pagar: " + mensalidadePagar + " MT");
 
@@ -404,6 +485,24 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
     private void MensalidadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MensalidadeActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_MensalidadeActionPerformed
+
+    private void NotaFinalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NotaFinalActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NotaFinalActionPerformed
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
+    private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
+        // TODO add your handling code here:
+        // 1️⃣ Criar e abrir a TelaPrincipal
+    TelaPrincipal telaPrincipal = new TelaPrincipal(); 
+    telaPrincipal.setVisible(true);
+
+    // 2️⃣ Fechar a tela atual
+    this.dispose(); // fecha a tela de Turma e Disciplinas
+    }//GEN-LAST:event_btnVoltarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -445,7 +544,9 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
     private javax.swing.JTextField Nomedoaluno;
     private javax.swing.JTextField NotaFinal;
     private javax.swing.JComboBox<String> TipoDEAluno;
+    private javax.swing.JButton btnVoltar;
     private javax.swing.JLabel ingresso;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -453,6 +554,7 @@ public class CadastroDeAlunos extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables

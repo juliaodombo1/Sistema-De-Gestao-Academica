@@ -1,12 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Professor extends Pessoa {
+public class Professor extends Pessoa implements Serializable {
+    private static final long serialVersionUID = 1L; // boa prática
+
     private String id;
     private String nivelAcademico;
     private String regime;
@@ -16,6 +15,7 @@ public class Professor extends Pessoa {
     private String contacto;
     private String email;
 
+    // Construtor completo
     public Professor(String nome, int idade, LocalDate dataNascimento, String id,
                      String nivelAcademico, String regime, String disciplina,
                      double salario, String categoria, String contacto, String email) {
@@ -30,7 +30,20 @@ public class Professor extends Pessoa {
         this.email = email;
     }
 
-    // Getters e Setters
+    // ✅ Novo construtor simples apenas com nome
+    public Professor(String nome) {
+        super(nome, 0, null); // idade = 0, dataNascimento = null
+        this.id = "";
+        this.nivelAcademico = "";
+        this.regime = "";
+        this.disciplina = "";
+        this.salario = 0.0;
+        this.categoria = "";
+        this.contacto = "";
+        this.email = "";
+    }
+
+    // Getters e setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

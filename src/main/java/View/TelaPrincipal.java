@@ -84,6 +84,11 @@ public class TelaPrincipal extends javax.swing.JFrame {
         Notas.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Notas.setForeground(new java.awt.Color(0, 0, 0));
         Notas.setText("Registrar Notas");
+        Notas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NotasActionPerformed(evt);
+            }
+        });
         jPanel3.add(Notas);
         Notas.setBounds(590, 100, 140, 50);
 
@@ -132,12 +137,17 @@ public class TelaPrincipal extends javax.swing.JFrame {
         // TODO add your handling code here:
              CadastroProfessores CadastroProfessores = new CadastroProfessores();
         CadastroProfessores.setVisible(true);
+        
+        // 2️⃣ Fechar a tela atual
+        this.dispose(); // fecha a tela de Turma e Disciplinas
     }//GEN-LAST:event_GetsaoProfessoresActionPerformed
 
     private void RelatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RelatoriosActionPerformed
         // TODO add your handling code here:
          TelaRelatorios TelaRelatorios = new TelaRelatorios();
         TelaRelatorios.setVisible(true);
+        
+        this.dispose(); // fecha a tela de Turma e Disciplinas
         
     }//GEN-LAST:event_RelatoriosActionPerformed
 
@@ -146,13 +156,27 @@ public class TelaPrincipal extends javax.swing.JFrame {
                 
                 CadastroDeAlunos CadastroDeAlunos = new CadastroDeAlunos();
         CadastroDeAlunos.setVisible(true);
+        
+        this.dispose(); // fecha a tela de Turma e Disciplinas
     }//GEN-LAST:event_GestaoAlunosActionPerformed
 
     private void TurmasEDISCIPLInasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TurmasEDISCIPLInasActionPerformed
         // TODO add your handling code here:
          CadastroProfessores CadastroProfessores = new CadastroProfessores();
         CadastroProfessores.setVisible(true);
+        
+        // 2️⃣ Fechar a tela atual
+        this.dispose(); // fecha a tela de Turma e Disciplinas
     }//GEN-LAST:event_TurmasEDISCIPLInasActionPerformed
+
+    private void NotasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NotasActionPerformed
+        // TODO add your handling code here:
+        
+         Registoegestaodenotas Registoegestaodenotas = new Registoegestaodenotas();
+        Registoegestaodenotas.setVisible(true);
+        // 2️⃣ Fechar a tela atual
+        this.dispose(); // fecha a tela de Turma e Disciplinas
+    }//GEN-LAST:event_NotasActionPerformed
 
     /**
      * @param args the command line arguments
