@@ -8,34 +8,8 @@ package View;
  *
  * @author Juliao Dombo
  */
-
-
-import java.util.List;
-import java.util.ArrayList;
-import Model.Turma;   
-import javax.swing.JOptionPane;               // Para mostrar mensagens de alerta
-import javax.swing.table.DefaultTableModel;   // Para manipular a tabela
-import java.util.ArrayList;                    // Para a lista de turmas
-import java.util.List;                         // Para a lista de turmas
-
-// Se você ainda não tiver essas classes do seu projeto, importe também
-import Model.Turma;                            // Sua classe Turma
-import Model.Professor;                        // Sua classe Professor
-import DAO.TurmaDAO;
-
-
-
-
 public class TelaTurmaEDisciplinas extends javax.swing.JFrame {
-    private List<Turma> turmas = new ArrayList<>();
-    private java.util.List<Turma> listaTurmas = new java.util.ArrayList<>();
-        private static final String ARQUIVO_TURMAS = "turmas.dat"; // ✅ coloca aqui, como atributo da classe
-private TurmaDAO turmaDAO = new TurmaDAO();
-
-
-
-
-
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaTurmaEDisciplinas.class.getName());
 
     /**
@@ -43,19 +17,6 @@ private TurmaDAO turmaDAO = new TurmaDAO();
      */
     public TelaTurmaEDisciplinas() {
         initComponents();
-                carregarTurmas(); // carregar turmas ao iniciar
-                DefaultTableModel modelo = (DefaultTableModel) jTable2.getModel();
-for (Turma turma : turmaDAO.getListaTurmas()) {
-    String docente = turma.getProfessores().isEmpty() ? "" : turma.getProfessores().get(0).getNome();
-    modelo.addRow(new Object[] {
-        turma.getCodigo(),
-        docente,
-        turma.getAlunos().size(),
-        ""
-    });
-}
-
-
     }
 
     /**
@@ -78,20 +39,11 @@ for (Turma turma : turmaDAO.getListaTurmas()) {
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         IDTURMA = new javax.swing.JTextField();
+        DOCENTERESPONSVEL = new javax.swing.JTextField();
         NUmroAlunos = new javax.swing.JTextField();
-        NumeroSala = new javax.swing.JTextField();
+        NUmeroDASALa = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jLabel5 = new javax.swing.JLabel();
-        CURso = new javax.swing.JComboBox<>();
-        jLabel6 = new javax.swing.JLabel();
-        jScrollPane3 = new javax.swing.JScrollPane();
-        ListaProfessores = new javax.swing.JList<>();
-        DocenteResponsavel = new javax.swing.JComboBox<>();
-        jLabel7 = new javax.swing.JLabel();
-        AnoDaTurma = new javax.swing.JComboBox<>();
-        btnVoltar = new javax.swing.JButton();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -135,143 +87,98 @@ for (Turma turma : turmaDAO.getListaTurmas()) {
 
         jLabel4.setText("Numero De Sala");
 
+        DOCENTERESPONSVEL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                DOCENTERESPONSVELActionPerformed(evt);
+            }
+        });
+
         NUmroAlunos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 NUmroAlunosActionPerformed(evt);
             }
         });
 
-        NumeroSala.addActionListener(new java.awt.event.ActionListener() {
+        NUmeroDASALa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                NumeroSalaActionPerformed(evt);
+                NUmeroDASALaActionPerformed(evt);
             }
         });
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "ID Da Turma", "Docente Responsavel", "NUmero De Alunos", "Numero Da Sala", "Professores associados", "Ano", "Curso"
+                "ID Da Turma", "Docente Responsavel", "NUmero De Alunos", "Title 4NUmero Da sala"
             }
         ));
         jScrollPane2.setViewportView(jTable2);
-
-        jButton1.setBackground(new java.awt.Color(0, 255, 255));
-        jButton1.setForeground(new java.awt.Color(0, 0, 0));
-        jButton1.setText("Ver Lista De Alunos");
-
-        jLabel5.setText("Curso");
-
-        CURso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "*Exatas / Tecnológicas:", " ", "Engenharia Civil", " ", "Engenharia Eletrônica", " ", "Engenharia Mecânica", " ", "Engenharia de Computação", " ", "Ciência da Computação", " ", "Sistemas de Informação", " ", "Matemática", " ", "Física", " ", "*Ciências Biológicas e Saúde:", " ", "Medicina", " ", "Enfermagem", " ", "Farmácia", " ", "Biologia", " ", "Nutrição", " ", "Fisioterapia", " ", "Psicologia", " ", "*Humanas / Sociais:", " ", "Administração", " ", "Economia", " ", "Contabilidade", " ", "Direito", " ", "Ciências Sociais", " ", "Relações Internacionais", " ", "Pedagogia", " ", "*Artes / Comunicação:", " ", "Jornalismo", " ", "Publicidade e Marketing", " ", "Artes Visuais", " ", "Design Gráfico", " ", "Música", " ", "Teatro" }));
-
-        jLabel6.setText("Professores Associados");
-
-        ListaProfessores.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
-        jScrollPane3.setViewportView(ListaProfessores);
-
-        DocenteResponsavel.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        jLabel7.setText("Ano");
-
-        AnoDaTurma.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1 Ano", "2 Ano", "3 Ano", "4 Ano" }));
-
-        btnVoltar.setBackground(new java.awt.Color(0, 102, 102));
-        btnVoltar.setForeground(new java.awt.Color(0, 0, 0));
-        btnVoltar.setText("Voltar");
-        btnVoltar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnVoltarActionPerformed(evt);
-            }
-        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane2)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(115, 115, 115)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 1315, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 12, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(358, 358, 358)
                         .addComponent(BTNCRIARTURMA)
-                        .addGap(39, 39, 39)
+                        .addGap(90, 90, 90)
                         .addComponent(BTNEDITAR)
-                        .addGap(18, 18, 18)
-                        .addComponent(BTNLISTARTURMAs)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnVoltar))
+                        .addGap(38, 38, 38)
+                        .addComponent(BTNLISTARTURMAs))
                     .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(106, 106, 106)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel4)
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel2)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel5)
-                            .addComponent(jLabel6)
-                            .addComponent(jLabel7))
-                        .addGap(162, 162, 162)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(IDTURMA)
-                            .addComponent(NUmroAlunos)
-                            .addComponent(NumeroSala)
-                            .addComponent(CURso, 0, 281, Short.MAX_VALUE)
-                            .addComponent(jScrollPane3)
-                            .addComponent(DocenteResponsavel, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(AnoDaTurma, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                .addContainerGap(661, Short.MAX_VALUE))
+                            .addComponent(jLabel1))
+                        .addGap(30, 30, 30)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(NUmroAlunos, javax.swing.GroupLayout.PREFERRED_SIZE, 838, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(IDTURMA)
+                                .addComponent(DOCENTERESPONSVEL)
+                                .addComponent(NUmeroDASALa, javax.swing.GroupLayout.DEFAULT_SIZE, 838, Short.MAX_VALUE)))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(IDTURMA, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(CURso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel2)
-                    .addComponent(DocenteResponsavel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(11, 11, 11)
-                        .addComponent(jLabel6))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
-                .addGap(18, 18, 18)
+                        .addGap(91, 91, 91)
+                        .addComponent(IDTURMA, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(DOCENTERESPONSVEL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(88, 88, 88)
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel2)
+                        .addGap(27, 27, 27)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel3)
                     .addComponent(NUmroAlunos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(NumeroSala, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(NUmeroDASALa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(AnoDaTurma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(91, 91, 91)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(BTNCRIARTURMA)
                     .addComponent(BTNEDITAR)
-                    .addComponent(BTNLISTARTURMAs)
-                    .addComponent(jButton1)
-                    .addComponent(btnVoltar))
-                .addGap(37, 37, 37)
+                    .addComponent(BTNLISTARTURMAs))
+                .addGap(48, 48, 48)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 185, Short.MAX_VALUE))
         );
 
@@ -295,112 +202,19 @@ for (Turma turma : turmaDAO.getListaTurmas()) {
 
     private void BTNCRIARTURMAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNCRIARTURMAActionPerformed
         // TODO add your handling code here:
-         try {
-        // 1️⃣ Obter os dados da interface
-        String curso = CURso.getSelectedItem().toString();
-        String anoStr = AnoDaTurma.getSelectedItem().toString().substring(0, 1); // "1 Ano" -> "1"
-        int ano = Integer.parseInt(anoStr);
-        String idTurma = curso.replaceAll("\\s","") + "-" + ano; // ID = concatenação curso + ano
-        String docenteResponsavel = DocenteResponsavel.getSelectedItem().toString();
-        int numeroAlunos = Integer.parseInt(NUmroAlunos.getText().trim());
-        String numeroSala = NumeroSala.getText().trim();
-
-        // 2️⃣ Criar a turma
-        Turma turma = new Turma(idTurma, idTurma, curso, ano);
-
-        // 3️⃣ Criar professor responsável
-        // Passando valores provisórios para os parâmetros que não temos ainda na interface
-        Professor professor = new Professor(
-                docenteResponsavel,       // nome
-                0,                       // idade
-                java.time.LocalDate.now(), // dataNascimento
-                "ID-PADRAO",             // id
-                "",                      // nivelAcademico
-                "",                      // regime
-                "",                      // disciplina
-                0.0,                     // salario
-                "",                      // categoria
-                "",                      // contacto
-                ""                       // email
-        );
-        turma.adicionarProfessor(professor);
-
-        // 4️⃣ Adicionar à lista de turmas em memória
-        listaTurmas.add(turma);
-
-        // 5️⃣ Atualizar a tabela
-        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) jTable2.getModel();
-        modelo.addRow(new Object[] {
-            turma.getCodigo(),
-            docenteResponsavel,
-            numeroAlunos,
-            numeroSala
-        });
-
-        // 6️⃣ Salvar turmas no arquivo
-        salvarTurmas();
-
-        // 7️⃣ Limpar campos
-        IDTURMA.setText("");
-        NUmroAlunos.setText("");
-        NumeroSala.setText("");
-
-        javax.swing.JOptionPane.showMessageDialog(this, "Turma criada com sucesso!");
-    } catch (NumberFormatException e) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Ano ou número de alunos inválido!", "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
-    } catch (Exception e) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Erro ao criar turma: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
-    }
-          
     }//GEN-LAST:event_BTNCRIARTURMAActionPerformed
 
-    // ====================== MÉTODOS DE ARQUIVO ======================
-    private void salvarTurmas() {
-        try (java.io.ObjectOutputStream oos = new java.io.ObjectOutputStream(new java.io.FileOutputStream(ARQUIVO_TURMAS))) {
-            oos.writeObject(listaTurmas);
-        } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao salvar turmas: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
-    }
+    private void DOCENTERESPONSVELActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DOCENTERESPONSVELActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_DOCENTERESPONSVELActionPerformed
 
-    private void carregarTurmas() {
-        java.io.File arquivo = new java.io.File(ARQUIVO_TURMAS);
-        if (arquivo.exists()) {
-            try (java.io.ObjectInputStream ois = new java.io.ObjectInputStream(new java.io.FileInputStream(arquivo))) {
-                listaTurmas = (java.util.List<Turma>) ois.readObject();
-                // Popular jTable2
-                javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) jTable2.getModel();
-                for (Turma turma : listaTurmas) {
-                    String docente = turma.getProfessores().isEmpty() ? "" : turma.getProfessores().get(0).getNome();
-                    modelo.addRow(new Object[] {
-                        turma.getCodigo(),
-                        docente,
-                        turma.getAlunos().size(),
-                        "" // Número da sala, se quiser adicionar
-                    });
-                }
-            } catch (Exception e) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar turmas: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
-            }
-        }
-    }
     private void NUmroAlunosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NUmroAlunosActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_NUmroAlunosActionPerformed
 
-    private void NumeroSalaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NumeroSalaActionPerformed
+    private void NUmeroDASALaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NUmeroDASALaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_NumeroSalaActionPerformed
-
-    private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
-        // TODO add your handling code here:
-        // 1️⃣ Criar e abrir a TelaPrincipal
-        TelaPrincipal telaPrincipal = new TelaPrincipal();
-        telaPrincipal.setVisible(true);
-
-        // 2️⃣ Fechar a tela atual
-        this.dispose(); // fecha a tela de Turma e Disciplinas
-    }//GEN-LAST:event_btnVoltarActionPerformed
+    }//GEN-LAST:event_NUmeroDASALaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -428,29 +242,20 @@ for (Turma turma : turmaDAO.getListaTurmas()) {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> AnoDaTurma;
     private javax.swing.JButton BTNCRIARTURMA;
     private javax.swing.JButton BTNEDITAR;
     private javax.swing.JButton BTNLISTARTURMAs;
-    private javax.swing.JComboBox<String> CURso;
-    private javax.swing.JComboBox<String> DocenteResponsavel;
+    private javax.swing.JTextField DOCENTERESPONSVEL;
     private javax.swing.JTextField IDTURMA;
-    private javax.swing.JList<String> ListaProfessores;
+    private javax.swing.JTextField NUmeroDASALa;
     private javax.swing.JTextField NUmroAlunos;
-    private javax.swing.JTextField NumeroSala;
-    private javax.swing.JButton btnVoltar;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTable jTable1;
     private javax.swing.JTable jTable2;
     // End of variables declaration//GEN-END:variables

@@ -15,113 +15,18 @@ import javax.swing.table.DefaultTableModel; // manipular JTable
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import Model.ProfessorRepository;
-
-import Model.Professor;                // a classe Professor
-import Model.ProfessorRepository;      // repositório para salvar/carregar
-import java.time.LocalDate;            // manipulação de datas
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.util.ArrayList;             // lista de professores
-import javax.swing.JOptionPane;        // mensagens
-import javax.swing.table.DefaultTableModel; // manipular JTable
-import java.io.FileOutputStream;
-import java.io.FileInputStream;
-import java.io.ObjectOutputStream;
-import java.io.ObjectInputStream;
-import java.io.IOException;
-import java.util.logging.Logger;
-import java.util.logging.Level;
-
-import java.io.FileNotFoundException;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.time.Period;
-
-
-
-
-
-
-
 
 
 
 public class CadastroProfessores extends javax.swing.JFrame {
     
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroProfessores.class.getName());
 
-    //  1: Lista de professores e arquivo
-    private ArrayList<Professor> listaProfessores = new ArrayList<>();
-    private final String arquivoProfessores = "professores.dat";
-    
-   
     /**
      * Creates new form CadastroProfessores
      */
-    
-    // ✅ Passo 2: Carregar professores do arquivo
-private void carregarProfessores() {
-    try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(arquivoProfessores))) {
-        listaProfessores = (ArrayList<Professor>) ois.readObject();
-        atualizarTabela();
-    } catch (FileNotFoundException e) {
-        listaProfessores = new ArrayList<>(); // arquivo não existe, inicia lista vazia
-    } catch (IOException | ClassNotFoundException e) {
-        JOptionPane.showMessageDialog(this, "Erro ao carregar professores: " + e.getMessage());
-    }
-}
-
-
-// ✅ Passo 3: Salvar professores no arquivo
-private void salvarProfessores() {
-    try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(arquivoProfessores))) {
-        oos.writeObject(listaProfessores);
-    } catch (IOException e) {
-        JOptionPane.showMessageDialog(this, "Erro ao salvar professores: " + e.getMessage());
-    }
-}
-
-
-// ✅ Passo 4: Atualizar a tabela com a lista
-// ✅ Passo 4: Atualizar a tabela com a lista
-private void atualizarTabela() {
-    DefaultTableModel model = (DefaultTableModel) ListaDeProfessoresTabela.getModel();
-    model.setRowCount(0); // limpa a tabela
-    DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
-    model.setColumnIdentifiers(new String[] {
-        "ID", "Nome", "Data de Nascimento", "Disciplina", "Salário",
-        "Regime", "Nível Acadêmico", "Contacto", "Email", "Idade", "Categoria"
-    });
-
-    for (Professor p : listaProfessores) {
-        model.addRow(new Object[] {
-            p.getId(),                                    // ID
-            p.getNome(),                                  // Nome
-            p.getDataNascimento() != null ? p.getDataNascimento().format(fmt) : "", // Data de Nascimento
-            p.getDisciplina(),                            // Disciplina
-            p.getSalario(),                               // Salário
-            p.getRegime(),                                // Regime
-            p.getNivelAcademico(),                        // Nível Acadêmico
-            p.getContacto(),                              // Contacto
-            p.getEmail(),                                 // Email
-            p.getIdade(),                                 // Idade
-            p.getCategoria()                              // Categoria
-        });
-    }
-}
-
-
-
     public CadastroProfessores() {
         initComponents();
-            carregarProfessores();  //Passo 6: carregar ao iniciar
     }
 
     /**
@@ -164,7 +69,6 @@ private void atualizarTabela() {
         Email = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         IdadeDoProfessor = new javax.swing.JTextField();
-        btnVoltar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -206,7 +110,6 @@ private void atualizarTabela() {
         });
 
         SalvarProfessor.setBackground(new java.awt.Color(102, 255, 102));
-        SalvarProfessor.setForeground(new java.awt.Color(0, 0, 0));
         SalvarProfessor.setText("Salvar");
         SalvarProfessor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -225,21 +128,21 @@ private void atualizarTabela() {
 
         ListaDeProfessoresTabela.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Nome", "Data De Nascimento", "Disciplina", "Salario", "Regime", "Nivel Academico", "Contacto", "Email", "Idade", "Categoria"
+                "ID", "Nome", "Data De Nascimento", "Disciplina", "Salario", "Regime", "Nivel Academico"
             }
         ));
         jScrollPane1.setViewportView(ListaDeProfessoresTabela);
@@ -267,15 +170,6 @@ private void atualizarTabela() {
         });
 
         jLabel7.setText("Idade");
-
-        btnVoltar.setBackground(new java.awt.Color(0, 102, 102));
-        btnVoltar.setForeground(new java.awt.Color(0, 0, 0));
-        btnVoltar.setText("Voltar");
-        btnVoltar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnVoltarActionPerformed(evt);
-            }
-        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -325,9 +219,7 @@ private void atualizarTabela() {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(RemoverProfessor)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(ListarProfessores)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnVoltar))
+                        .addComponent(ListarProfessores))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(salario)
@@ -342,7 +234,7 @@ private void atualizarTabela() {
                             .addComponent(Contacto)
                             .addComponent(Email)
                             .addComponent(IdadeDoProfessor))))
-                .addContainerGap(56, Short.MAX_VALUE))
+                .addContainerGap(146, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -358,9 +250,9 @@ private void atualizarTabela() {
                     .addComponent(nomedoprofessor)
                     .addComponent(NomeDoProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(DataNascimentoProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(data))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(data)
+                    .addComponent(DataNascimentoProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
@@ -400,8 +292,7 @@ private void atualizarTabela() {
                     .addComponent(SalvarProfessor)
                     .addComponent(Editarprofessor)
                     .addComponent(RemoverProfessor)
-                    .addComponent(ListarProfessores)
-                    .addComponent(btnVoltar))
+                    .addComponent(ListarProfessores))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(728, 728, 728))
@@ -448,81 +339,101 @@ private void atualizarTabela() {
     }//GEN-LAST:event_DisciplinaItemStateChanged
 
     private void SalvarProfessorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalvarProfessorActionPerformed
-    try {
-        // 1️⃣ Lê os campos da interface
-        String nome = NomeDoProfessor.getText().trim();
-        String dataNascStr = DataNascimentoProfessor.getText().trim();
-        String nivelAcademico = (String) NivelAcademico.getSelectedItem();
-        String regime = (String) Regime.getSelectedItem();
-        String disciplina = (String) Disciplina.getSelectedItem();
-        String salarioStr = Salario.getText().trim();
-        String categoria = (String) Categoria.getSelectedItem();
-        String contacto = Contacto.getText().trim();
-        String email = Email.getText().trim();
+      try {
+    // 1️⃣ Lê os campos da interface
+    String nome = NomeDoProfessor.getText().trim();
+    String idadeStr = IdadeDoProfessor.getText().trim(); // CORRIGIDO
+    String dataNascStr = DataNascimentoProfessor.getText().trim();
+    String id = IdProfessor.getText().trim();
+    String nivelAcademico = (String) NivelAcademico.getSelectedItem();
+    String regime = (String) Regime.getSelectedItem();
+    String disciplina = (String) Disciplina.getSelectedItem();
+    String salarioStr = Salario.getText().trim();
+    String categoria = (String) Categoria.getSelectedItem();
+    String contacto = Contacto.getText().trim();
+    String email = Email.getText().trim();
 
-        // 2️⃣ Validação dos campos
-        if (nome.isEmpty() || dataNascStr.isEmpty() ||
-            nivelAcademico == null || regime == null || disciplina == null ||
-            salarioStr.isEmpty() || categoria == null || contacto.isEmpty() || email.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Preencha todos os campos.", "Aviso", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        // 3️⃣ Conversão do salário
-        double salario;
-        try {
-            salario = Double.parseDouble(salarioStr);
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Salário inválido.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // 4️⃣ Conversão da data de nascimento
-        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate dataNascimento;
-        try {
-            dataNascimento = LocalDate.parse(dataNascStr, fmt);
-        } catch (DateTimeParseException e) {
-            JOptionPane.showMessageDialog(this, "Data inválida. Use o formato dd/MM/yyyy.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // 5️⃣ Calcula a idade automaticamente
-        int idade = Period.between(dataNascimento, LocalDate.now()).getYears();
-
-        // 6️⃣ Gera o ID automaticamente
-        String letraNome = nome.substring(0, 1).toUpperCase();
-        String diaMes = String.format("%02d%02d", dataNascimento.getDayOfMonth(), dataNascimento.getMonthValue());
-        String ultimosCont = contacto.length() >= 3 ? contacto.substring(contacto.length() - 3) : contacto;
-        String id = letraNome + diaMes + ultimosCont;
-
-        // 7️⃣ Cria objeto Professor
-        Professor professor = new Professor(nome, idade, dataNascimento, id, nivelAcademico,
-                                            regime, disciplina, salario, categoria, contacto, email);
-
-        // 8️⃣ Adiciona à lista e salva
-        listaProfessores.add(professor);
-        salvarProfessores();
-
-        // 9️⃣ Atualiza tabela
-        atualizarTabela();
-
-        // 🔟 Limpa campos
-        NomeDoProfessor.setText("");
-        DataNascimentoProfessor.setText("");
-        NivelAcademico.setSelectedIndex(0);
-        Regime.setSelectedIndex(0);
-        Disciplina.setSelectedIndex(0);
-        Salario.setText("");
-        Categoria.setSelectedIndex(0);
-        Contacto.setText("");
-        Email.setText("");
-
-        JOptionPane.showMessageDialog(this, "Professor cadastrado com sucesso!\nID gerado: " + id);
-
-    } catch (Exception ex) {
-        JOptionPane.showMessageDialog(this, "Erro ao salvar professor: " + ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+    // 2️⃣ Validação dos campos
+    if (nome.isEmpty() || idadeStr.isEmpty() || dataNascStr.isEmpty() || id.isEmpty() ||
+        nivelAcademico == null || regime == null || disciplina == null ||
+        salarioStr.isEmpty() || categoria == null || contacto.isEmpty() || email.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Preencha todos os campos.", "Aviso", JOptionPane.WARNING_MESSAGE);
+        return;
     }
+
+    // 3️⃣ Conversão da idade
+    int idade;
+    try {
+        idade = Integer.parseInt(idadeStr);
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Idade deve ser numérica.", "Erro", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // 4️⃣ Conversão do salário
+    double salario;
+    try {
+        salario = Double.parseDouble(salarioStr);
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Salário inválido.", "Erro", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // 5️⃣ Conversão da data de nascimento para LocalDate
+    DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    LocalDate dataNascimento;
+    try {
+        dataNascimento = LocalDate.parse(dataNascStr.trim(), fmt);
+    } catch (DateTimeParseException e) {
+        JOptionPane.showMessageDialog(this, "Data inválida. Use o formato dd/MM/yyyy.", "Erro", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // 6️⃣ Cria o objeto Professor
+    Professor professor = new Professor(
+        nome,           // nome
+        idade,          // idade
+        dataNascimento, // dataNascimento
+        id,             // id
+        nivelAcademico, // nivelAcademico
+        regime,         // regime
+        disciplina,     // disciplina
+        salario,        // salario
+        categoria,      // categoria
+        contacto,       // contacto
+        email           // email
+    );
+
+    // 7️⃣ Adiciona à tabela de professores
+    DefaultTableModel model = (DefaultTableModel) ListaDeProfessoresTabela.getModel();
+    model.setColumnIdentifiers(new String[] {
+        "Nome", "Idade", "Data Nascimento", "ID", "Nível Acadêmico",
+        "Regime", "Disciplina", "Salário", "Categoria", "Contacto", "Email"
+    });
+    model.addRow(new Object[] {
+        nome, idade, dataNascimento.format(fmt), id, nivelAcademico,
+        regime, disciplina, salario, categoria, contacto, email
+    });
+
+    // 8️⃣ Limpa os campos
+    NomeDoProfessor.setText("");
+    IdadeDoProfessor.setText("");
+    DataNascimentoProfessor.setText("");
+    IdProfessor.setText("");
+    NivelAcademico.setSelectedIndex(0);
+    Regime.setSelectedIndex(0);
+    Disciplina.setSelectedIndex(0);
+    Salario.setText("");
+    Categoria.setSelectedIndex(0);
+    Contacto.setText("");
+    Email.setText("");
+
+    JOptionPane.showMessageDialog(this, "Professor cadastrado com sucesso!");
+
+} catch (Exception ex) {
+    logger.log(java.util.logging.Level.SEVERE, "Erro ao salvar professor", ex);
+    JOptionPane.showMessageDialog(this, "Erro ao salvar professor: " + ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+}
 
         
     }//GEN-LAST:event_SalvarProfessorActionPerformed
@@ -534,16 +445,6 @@ private void atualizarTabela() {
     private void IdProfessorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IdProfessorActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_IdProfessorActionPerformed
-
-    private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
-        // TODO add your handling code here:
-        // 1️⃣ Criar e abrir a TelaPrincipal
-        TelaPrincipal telaPrincipal = new TelaPrincipal();
-        telaPrincipal.setVisible(true);
-
-        // 2️⃣ Fechar a tela atual
-        this.dispose(); // fecha a tela de Turma e Disciplinas
-    }//GEN-LAST:event_btnVoltarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -588,7 +489,6 @@ private void atualizarTabela() {
     private javax.swing.JButton RemoverProfessor;
     private javax.swing.JTextField Salario;
     private javax.swing.JButton SalvarProfessor;
-    private javax.swing.JButton btnVoltar;
     private javax.swing.JLabel data;
     private javax.swing.JLabel disciplina;
     private javax.swing.JLabel jLabel1;
